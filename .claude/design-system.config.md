@@ -38,8 +38,8 @@ group, never an email.
 | Key | Value | Notes |
 |---|---|---|
 | `host` | GitHub | GitHub, GitLab, Azure Repos, Bitbucket |
-| `slug` | `julka940/nova-design-system` | e.g. `acme/design-system` |
-| `url` | https://github.com/julka940/nova-design-system | |
+| `slug` | `julka940/DAI-002-DS` | e.g. `acme/design-system` |
+| `url` | https://github.com/julka940/DAI-002-DS | |
 | `default_branch` | main | e.g. `main` |
 | `integration_branch` | main | The branch PRs merge into. Same as `default_branch` if there's no separate one |
 | `direct_push` | Yes | Yes / No. No = every change, docs included, goes via branch and PR |
