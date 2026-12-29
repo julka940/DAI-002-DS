@@ -26,7 +26,8 @@ designed for.
 | `basic` | A leaf. It renders no other design system components. |
 | `composite` | Built from other design system components. |
 
-An icon does not make a component composite.
+An icon does not make a component composite. Nor do internal parts: pieces hidden from the
+library that exist only to build other components.
 
 ## Category
 

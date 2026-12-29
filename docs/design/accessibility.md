@@ -62,8 +62,8 @@ Keep them, tighten them, or add your own: a changed rule here applies to every c
 
 - **Every field has a visible label**, programmatically tied to it. Placeholder text is not a
   label.
-- **Required fields** are marked in text, not only with colour or an asterisk without
-  explanation.
+- **Only optional fields are marked**, with "(optional)" in the label. The form says at the top
+  that every other field is required.
 - **Errors** are identified in text, tied to their field, and say how to fix them. Don't clear
   what the person typed.
 - **Instructions and hints** are tied to their field so they're announced with it.
