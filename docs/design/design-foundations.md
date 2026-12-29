@@ -46,8 +46,18 @@ with it.
 
 ## Component tokens
 
-The Component collection starts empty. Naming and when to add one: `token_conventions`
-§ Component names and § Adding a token.
+The Component collection holds one set, `control`: 16 tokens that checkbox, radio and switch can
+share. Naming and when to add one: `token_conventions` § Component names and § Adding a token.
+
+| Tokens | States | Elements |
+|---|---|---|
+| `control/base/unchecked/{state}/{element}` | `default`, `hover`, `pressed`, `disabled` | `background`, `border` |
+| `control/base/checked/{state}/{element}` | `default`, `hover`, `pressed`, `disabled` | `background`, `ink` |
+
+There are no `control/inverse/…` tokens.
+
+**Checkbox already exists in the file**: the set `forms/checkbox` (27 variants) on its own page,
+marked in progress. It has no CRD in this repo, and its description links to a CRD in another repo.
 
 **Components bind `background/structure/*`, never `background/surface/*`.** Surface is the page
 itself; a component bound to it is a defect.
@@ -125,6 +135,15 @@ Each rule, and the question it raises for every new component.
   that stops partway round the curve.
 - **Icon and label rows centre on the cross axis.**
 - **Interactive targets are at least 24×24** (`docs/design/accessibility.md`).
+
+## About the designer
+
+| | |
+|---|---|
+| **Role and experience** | Product designer, new to design systems. Explain terms as they come up |
+| **Designs for** | Web |
+| **First component** | Text input (`tier: core`, `composition: basic`) |
+| **How to challenge** | Gently, with background and examples. Always ask for the reason behind a decision |
 
 ---
 
