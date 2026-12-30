@@ -1,23 +1,23 @@
 ---
 id: text-input
 name: Text Input
-version: 0.1.0
+version: 0.1.1
 format: 2
-lifecycle: requested
+lifecycle: active
 tier: core
 composition: basic
 category: forms
 status:
   requirements: complete
-  design_specs: not_started
+  design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
-figma:
+figma: https://www.figma.com/design/gY1PT31BWxfnH1sBKC99Kf/?node-id=2013-420
 docs_site:
 related_crds:
   dependency: []
   precedent: []
-last_updated: 2026-12-29
+last_updated: 2026-12-30
 ---
 
 # CRD: Text Input
@@ -70,31 +70,35 @@ None of these components exist yet.
 * F13: The box fills its container by default.
 * F14: A short width option narrows the box only; the label, help text and error message keep the full width.
 * F15: The short box is never wider than its container.
-* F16: The short box grows with text size, so the value it was sized for still fits when text is enlarged.
+* F16: The short box is sized to fit 10 characters and grows with text size, so they still fit when text is enlarged.
 * F17: A read-only value can be selected and copied but not changed.
 * F18: A read-only field never shows an error.
 * F19: The label, help text and error message wrap onto new lines and are never cut off.
+* F20: The box has a minimum height, not a fixed one, so it grows with enlarged text.
 
 ## States
 
 * S1: Resting: the box is empty and not in use.
-* S2: Hover: the box responds to the pointer.
-* S3: Focus: the box shows the focus border.
+* S2: Hover: an editable box changes its border colour only. A box in error keeps its error border.
+* S3: Focus: the box shows the focus border, plus a focus ring just outside it.
 * S4: Filled: the box shows the value.
 * S5: Error: the error message shows, and the box takes the error border: the error colour, and thicker than at rest.
 * S6: The error border is drawn inwards, so the box doesn't change size.
-* S7: Error and focus: the box shows the same focus border as S3, and the error message stays.
-* S8: Read-only: the box looks different from an editable one.
+* S7: Error and focus: the box shows the error border and the focus ring, and the error message stays.
+* S8: Read-only: the box has no visible background or border until it receives focus, when it shows the same focus border and ring as S3.
 * S9: Autofilled: the box's background shows the system's own subtle tint in place of the browser's.
 * S10: Autofilled and error: the box shows the tint and the error border.
-* S11: Autofilled and focus: the box shows the tint and the same focus border as S3.
+* S11: Autofilled and focus: the box shows the tint and the same focus border and ring as S3.
+* S12: A read-only value lines up with the start of the label.
+* S13: Read-only and focus: the box extends outwards on both sides, so the value doesn't move.
+* S14: Autofilled, error and focus: the box shows the tint, the error border and the focus ring.
 
 ## Behaviour
 
 * B1: A field shows no error before the form is first submitted.
 * B2: After a failed submit, a field in error is checked again each time focus leaves it.
 * B3: The error message stays while someone types, and changes or clears only when the field is checked again.
-* B4: When focus leaves a field that is still wrong, the error border returns.
+* B4: The error border stays during focus, and clears only when the field is checked again and is right.
 * B5: When a click or tap moves focus away, any change to the error message waits until that click or tap has finished.
 * B6: A value longer than the box scrolls inside it.
 * B7: Nothing in Text input animates.
@@ -115,6 +119,7 @@ None of these components exist yet.
 * A7: Text input does not announce errors caused by a submit; the form moves focus to the first field in error.
 * A8: A read-only box can receive focus.
 * A9: A required box is exposed to assistive technology as required, because nothing visible on the field says so.
+* A10: A read-only box is exposed to assistive technology as read-only, because the only visible sign is the missing box.
 
 ## Integration
 
@@ -141,6 +146,8 @@ None of these components exist yet.
 * Placeholder: it disappears on typing and can look like an answer; examples go in the help text
 * A second size: no dense screen needs one yet
 * Several fixed widths: one short width covers the known cases
+* Red background on errors: the background is kept for the autofill tint (S10)
+* A pale box for read-only: a border faint enough to look different is too faint for the contrast rule
 * Error below the box, as Material, Carbon and Atlassian do: autofill suggestions and on-screen keyboards can cover it
 * Stopping at a character limit: pasted and autofilled values would be cut without warning
 
@@ -160,13 +167,21 @@ None.
 
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
+| `value` | Variant | `empty` | `empty`, `filled`, `autofilled`, `read-only` | `autofilled` is set by the browser, not by a prop. Edit the value's text inside the box |
+| `state` | Variant | `default` | `default`, `hover`, `focus` | Interaction states, not props. Read-only has no `hover`; nor does an error, because its border doesn't change on hover |
+| `error` | Variant | `false` | `false`, `true` | Not available with `read-only` (F18) |
+| `width` | Variant | `full` | `full`, `short` | Figma shows `short` at a fixed width; the rule is F14 to F16 |
+| `Show help text` | Boolean | `true` | | |
+| `Label` | Text, on the label | `Label` | | |
+| `optional` | Variant, on the label | `false` | `false`, `true` | Leave off for read-only (F5) |
+| `Help text` | Text, on the help text | `Help text` | | |
+| `Error text` | Text, on the error message | `Error text` | | |
 
 ## Design decisions
 
 * 2026-12-29: Password input is a separate component built from the same internal parts (I1), so the two can't drift. Precedent: GOV.UK's Password input is built on its text input.
 * 2026-12-29: Help text and error message sit above the box (F2), so they're read before typing and stay in view.
 * 2026-12-29: Help text stays alongside the error (F3), because the hint often explains the fix.
-* 2026-12-29: Error and focus uses the normal focus border (S7), because the error message stays visible above the box. Revisit if F2 changes.
 * 2026-12-29: The error message carries an icon and a hidden prefix, so it never relies on colour or sight alone.
 * 2026-12-29: Fields are first checked on submit (B1), so nobody is interrupted mid-form.
 * 2026-12-29: Error changes wait for the click to finish (B5), because a form that moves mid-click can make someone miss the submit button.
@@ -175,6 +190,16 @@ None.
 * 2026-12-29: The error border is thicker as well as coloured (S5), so it doesn't rely on colour alone.
 * 2026-12-29: The autofill purpose must be stated (F8), because a forgotten one goes unnoticed until the wrong value is filled in.
 * 2026-12-29: The box gets its own Component token set, shared later with Password input, because it has many states. The label, help text and error message use Semantic tokens.
+* 2026-12-30: The value has its own text style, larger than body copy, because iPhones zoom the page when a field with small text gets focus.
+* 2026-12-30: The box's minimum height is taller than first sketched, to stay on the size scale and be easy to tap. It's a minimum so enlarged text isn't clipped (F20).
+* 2026-12-30: Hover changes the border and autofill changes the background, so each means one thing and both can show together.
+* 2026-12-30: Read-only drops the box (S8), so it can't be mistaken for a field that's broken. The value lines up with its label (S12), because an indent with no box looks like a mistake.
+* 2026-12-30: The short width fits 10 characters (F16), enough for a UK postcode or a verification code.
+* 2026-12-30: Focus adds a ring (S3, S7, S11, S14), so it never relies on a change of border colour alone.
+* 2026-12-30: A field in error keeps its error border on focus (S7, S14). The ring shows focus, so the border can keep showing the error, as on Checkbox.
+* 2026-12-30: Figma cuts a long value at the box's padding, with no dots, because dots would suggest that text was removed (F11, B6). This is an exception to the foundations rule that text wraps or truncates, for typed values only.
+* 2026-12-30: Help text and error text match the label's size, because both carry instructions people need to read.
+* 2026-12-30: The error message sits closer to the box than to the text above it, so it reads as part of the box. The gap below it leaves room for the focus ring.
 
 ---
 
@@ -222,5 +247,7 @@ None.
 
 * An autofill purpose of "none" means the field isn't about the person filling in the form. Using it to switch autofill off makes people retype their own details.
 * Browsers ignore made-up autofill names (F8). Use standard ones such as `email`, `name`, `given-name` and `family-name`.
-* The CSS workaround that replaces the browser's autofill colour can paint over the box's borders. It must not overwrite the focus border (S11) or the error border (S10).
+* The CSS workaround that replaces the browser's autofill colour can paint over the box's borders. It must not overwrite the focus border (S11), the error border (S10, S14) or the focus ring (S11, S14).
+* The autofill tint is faint, and some people won't see it. Never rely on it to tell them something they need to know.
+* Borders and rings drawn as shadows disappear in Windows high contrast mode. Use real borders and outlines.
 * Pasted verification codes often contain spaces. Remove them in the product rather than showing an error.
