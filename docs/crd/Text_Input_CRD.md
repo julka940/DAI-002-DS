@@ -1,7 +1,7 @@
 ---
 id: text-input
 name: Text Input
-version: 0.2.0
+version: 0.3.0
 format: 2
 lifecycle: active
 tier: core
@@ -11,7 +11,7 @@ status:
   requirements: complete
   design_specs: complete
   implementation: not_started
-  docs_guidance: in_progress
+  docs_guidance: complete
 figma: https://www.figma.com/design/gY1PT31BWxfnH1sBKC99Kf/?node-id=2013-420
 docs_site:
 related_crds:
@@ -230,6 +230,7 @@ None.
 
 * Creating an account: email and name, at full width.
 * Managing an account: use the short width for short, predictable values such as a billing postcode or verification code. Keep email and name at full width.
+* Leave 24px between fields. It's twice the biggest gap inside a field, so each label and error clearly belongs to its own box.
 * Say at the top of the form that all fields are required unless marked optional.
 * After a failed submit, the form has to move focus itself (A7).
 * If the click that left the field was on the submit button, the submit check replaces the recheck (B2), so nothing is announced twice.
@@ -238,7 +239,8 @@ None.
 
 **Content:**
 
-* Error text says how to fix the problem. For length, give the limit: "Full name must be 100 characters or fewer".
+* Labels are short nouns, not questions: "Email address", not "What's your email?". Aim for one to three words, and put any explanation in the help text.
+* Help text says what's needed before typing: "Up to 30 characters". Error text says what to do now: "Shorten your display name to 30 characters or fewer". Never use the same sentence for both.
 * Set generous limits, based on a real constraint. If people are likely to reach one, state it in the help text.
 * Put examples in the help text.
 * On a read-only field, use the help text to say why the value is fixed or where to change it.
@@ -250,4 +252,5 @@ None.
 * The CSS workaround that replaces the browser's autofill colour can paint over the box's borders. It must not overwrite the focus border (S11), the error border (S10, S14) or the focus ring (S11, S14).
 * The autofill tint is faint, and some people won't see it. Never rely on it to tell them something they need to know.
 * Borders and rings drawn as shadows disappear in Windows high contrast mode. Use real borders and outlines.
+* On focus, a read-only field's box and ring reach past the field on both sides (S13), and a container that hides overflow cuts them off. Leave at least 16px clear on each side.
 * Pasted verification codes often contain spaces. Remove them in the product rather than showing an error.
