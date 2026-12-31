@@ -1,7 +1,7 @@
 ---
 id: text-input
 name: Text Input
-version: 0.3.0
+version: 0.3.1
 format: 2
 lifecycle: active
 tier: core
@@ -17,7 +17,7 @@ docs_site:
 related_crds:
   dependency: []
   precedent: []
-last_updated: 2026-12-30
+last_updated: 2026-12-31
 ---
 
 # CRD: Text Input
@@ -49,14 +49,14 @@ None of these components exist yet.
 * **Label**: names the field
 * **Optional marker** (optional): follows the label's text
 * **Help text** (optional): a hint, example or limit
-* **Error message** (only in error): made of the **error icon**, the visually hidden **error prefix** and the **error text**
 * **Box**: the area someone types in
 * **Value**: the text inside the box
+* **Error message** (only in error): made of the **error icon**, the visually hidden **error prefix** and the **error text**
 
 ## Functional requirements
 
 * F1: The label is always present.
-* F2: The parts stack in this order: label, help text, error message, box.
+* F2: The parts stack in this order: label, help text, box, error message.
 * F3: Help text stays visible when the error message shows.
 * F4: The optional marker shows on optional fields only.
 * F5: A read-only field never shows the optional marker.
@@ -148,7 +148,7 @@ None of these components exist yet.
 * Several fixed widths: one short width covers the known cases
 * Red background on errors: the background is kept for the autofill tint (S10)
 * A pale box for read-only: a border faint enough to look different is too faint for the contrast rule
-* Error below the box, as Material, Carbon and Atlassian do: autofill suggestions and on-screen keyboards can cover it
+* Error above the box: the box moves down when an error appears, and the error is easily confused with help text
 * Stopping at a character limit: pasted and autofilled values would be cut without warning
 
 ## Open questions
@@ -180,7 +180,7 @@ None.
 ## Design decisions
 
 * 2026-12-29: Password input is a separate component built from the same internal parts (I1), so the two can't drift. Precedent: GOV.UK's Password input is built on its text input.
-* 2026-12-29: Help text and error message sit above the box (F2), so they're read before typing and stay in view.
+* 2026-12-29: Help text sits above the box (F2), so it's read before typing and stays in view.
 * 2026-12-29: Help text stays alongside the error (F3), because the hint often explains the fix.
 * 2026-12-29: The error message carries an icon and a hidden prefix, so it never relies on colour or sight alone.
 * 2026-12-29: Fields are first checked on submit (B1), so nobody is interrupted mid-form.
@@ -199,7 +199,9 @@ None.
 * 2026-12-30: A field in error keeps its error border on focus (S7, S14). The ring shows focus, so the border can keep showing the error, as on Checkbox.
 * 2026-12-30: Figma cuts a long value at the box's padding, with no dots, because dots would suggest that text was removed (F11, B6). This is an exception to the foundations rule that text wraps or truncates, for typed values only.
 * 2026-12-30: Help text and error text match the label's size, because both carry instructions people need to read.
-* 2026-12-30: The error message sits closer to the box than to the text above it, so it reads as part of the box. The gap below it leaves room for the focus ring.
+* 2026-12-31: The error message sits below the box (F2), so the box stays still when an error appears, and help and error are easier to tell apart.
+* 2026-12-31: Accepted risk: autofill suggestions or a phone keyboard can cover the error message. The error border stays on focus (S7), so the field still shows an error.
+* 2026-12-31: The gaps above and below the box are equal, with or without an error. The one below leaves room for the focus ring.
 
 ---
 
@@ -230,7 +232,7 @@ None.
 
 * Creating an account: email and name, at full width.
 * Managing an account: use the short width for short, predictable values such as a billing postcode or verification code. Keep email and name at full width.
-* Leave 24px between fields. It's twice the biggest gap inside a field, so each label and error clearly belongs to its own box.
+* Leave 24px between fields. It's three times the biggest gap inside a field, so each label and error clearly belongs to its own box.
 * Say at the top of the form that all fields are required unless marked optional.
 * After a failed submit, the form has to move focus itself (A7).
 * If the click that left the field was on the submit button, the submit check replaces the recheck (B2), so nothing is announced twice.
